@@ -1,0 +1,408 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+
+    transition: background-color 0.2s;
+}
+
+:root {
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #010101;
+
+    --text-primary: #efefef;
+    --text-primary-hover: rgba(250, 250, 250, 0.8);
+
+    --border: #aaaaaa;
+    --border-active: #1f70ff;
+
+    --button-bg-primary: #ff2222;
+    --button-bg-primary-hover: #d92222;
+
+    --button-bg-secondary: #1f7fff;
+    --button-bg-secondary-hover: #1f72e0;
+
+    --body-font: "Inter", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-primary);
+    font-family: var(--body-font);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+#header {
+    position: fixed;
+    z-index: 100;
+    width: 100%;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    background: var(--bg-secondary);
+}
+
+#header h1 {
+    font-size: 1.5rem;
+    margin-left: 1rem;
+}
+
+.menu {
+    margin-left: 2rem;
+}
+
+.menu ul {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.menu ul li a {
+    color: var(--text-primary);
+    font-family: 500;
+    font-size: 1.5rem;
+}
+
+.menu ul li a:hover {
+    color: var(--text-primary-hover);
+}
+
+.auth-content {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-link {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.1rem;
+}
+
+.form-link a {
+    color: #3f8fef;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-link a:hover {
+    color: rgba(19, 110, 239, 0.8);
+}
+
+.login {
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+}
+
+.login label {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    margin-left: 10px;
+    font-weight: 500;
+}
+
+.login input {
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 1rem;
+    outline: none;
+    border: 1px solid var(--border);
+    margin-bottom: 5px;
+}
+
+.login input:focus {
+    border: 1px solid var(--border-active);
+}
+
+.login-button {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 1.5rem;
+    padding: 10px;
+    background: var(--button-bg-primary);
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background: var(--button-bg-primary-hover);
+}
+
+.dashboard-content {
+    margin-top: 4rem;
+    padding: 0 0 1rem 0;
+}
+
+.user-tasks-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.user-tasks-list ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.5rem;
+    gap: 2px;
+}
+
+.dashboard-content section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.movie-poster {
+    width: 150px;
+    height: 230px;
+}
+
+.reviews-content {
+    margin-top: 4rem;
+    padding: 0 0 1rem 0;
+}
+
+.reviews-content section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.reviews-content section article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.create-review-button {
+    width: 10rem;
+    height: 2.5rem;
+    border-radius: 10px;
+
+    background: var(--button-bg-secondary);
+    color: #000;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.create-review-button:hover {
+    background: var(--button-bg-secondary-hover);
+}
+
+.review-modal {
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#create-review-modal {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+    border-radius: 1rem;
+    margin-top: 20px;
+    width: 25rem;
+    height: 30rem;
+    background: var(--bg-primary);
+}
+
+.review-form {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.review-form label {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.review-form select {
+    width: 10rem;
+    height: 2rem;
+    background: #404040;
+    color: #dfdfdf;
+    font-weight: 500;
+
+    border: none;
+    border-radius: 8px;
+}
+
+.review-form select option {
+    width: 5rem;
+    font-weight: 500;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+.review-form textarea {
+    width: 20rem;
+    height: 10rem;
+    background: #1f1f1f;
+    color: var(--text-primary);
+    font-size: 20px;
+    resize: none;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+.close-review-button {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    width: 2rem;
+    height: 2rem;
+    background: var(--button-bg-primary);
+    border-radius: 100%;
+}
+
+.close-review-button:hover {
+    background: var(--button-bg-primary-hover);
+}
+
+.review-submit {
+    width: 10rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+    background: var(--button-bg-primary);
+}
+
+.review-submit:hover {
+    background: var(--button-bg-primary-hover);
+}
+
+.reviews-list ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.reviews-list ul li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.movie-rating {
+    font-size: 24px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff, #c0c0c0, #000);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.review-box {
+    background: #1f1f1f;
+    width: 22rem;
+
+    border-radius: 5px;
+    word-break: break-all;
+}
+
+.review-box p {
+    text-align: start;
+    padding: 1rem;
+}
+
+.review-box .review-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+#delete-review {
+    background: transparent;
+}
+
+#delete-review img {
+    width: 2rem;
+    height: 2rem;
+}
+
+.update-review-button {
+    background: transparent;
+}
+
+.update-review-button img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+#update-review-modal {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .modal-content {
+        width: 100%;
+        height: 100%;
+    }
+
+    .reviews-content div {
+        font-size: 16px;
+    }
+
+    .reviews-list ul li {
+        font-size: 16px;
+    }
+
+    .close-review-button {
+        top: 3.5rem;
+        right: 1.2rem;
+    }
+}
