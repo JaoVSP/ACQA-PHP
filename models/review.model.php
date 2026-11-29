@@ -8,7 +8,7 @@ class ReviewModel
 
     public function __construct()
     {
-        $this->conn = new DatabaseSingleton()::getInstance()->getConnection();
+        $this->conn = DatabaseSingleton::getInstance()->getConnection();
     }
 
     public function create($review, $rating, $movieId, $userId)

@@ -9,7 +9,7 @@ class DatabaseSingleton
     private $username = "my_user";
     private $password = "123456";
 
-    public function __construct()
+    private function __construct()
     {
         try {
             $this->connection = new PDO(
